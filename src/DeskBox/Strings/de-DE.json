@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "Intelligente App-Sortierung",
+  "Settings.Search.SmartAppOrder.Description": "Bei leerer Suche werden häufig genutzte Apps anhand letzter Nutzung und Startanzahl zuerst angezeigt, danach neu installierte Apps.",
   "Settings.FileWidget.Operations": "Dateianzeige · Öffnen mit",
   "Settings.Glance.Group.Rotation": "Bildwechsel · Übergang",
   "Settings.DropAction.SystemHint": "Meist innerhalb eines Laufwerks verschieben und zwischen Laufwerken kopieren.",

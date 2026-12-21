@@ -505,6 +505,13 @@ public sealed class SearchSettingsSlice
     /// <summary>Whether to show recommendations when the search popup opens.</summary>
     public bool SearchShowRecommendations { get; set; } = true;
 
+    /// <summary>
+    /// Launchpad-style ordering for the empty-input application grid: frequently/recently
+    /// launched apps first (launch count decayed by recency), then newly installed apps,
+    /// then the remaining apps in their existing order. Manual drag/folder edits still win.
+    /// </summary>
+    public bool SearchSmartAppOrder { get; set; } = true;
+
     /// <summary>Offer a temporary resume bubble and Tab shortcut on an empty search opening.</summary>
     public bool SearchShowResumeBubble { get; set; } = true;
 

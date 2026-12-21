@@ -858,6 +858,8 @@ public sealed class AppSettings
 
     /// <inheritdoc cref="SearchSettingsSlice.SearchShowRecommendations"/>
     public bool SearchShowRecommendations { get => Search.SearchShowRecommendations; set => Search.SearchShowRecommendations = value; }
+    /// <inheritdoc cref="SearchSettingsSlice.SearchSmartAppOrder"/>
+    public bool SearchSmartAppOrder { get => Search.SearchSmartAppOrder; set => Search.SearchSmartAppOrder = value; }
 
     /// <inheritdoc cref="SearchSettingsSlice.SearchShowResumeBubble"/>
     public bool SearchShowResumeBubble { get => Search.SearchShowResumeBubble; set => Search.SearchShowResumeBubble = value; }

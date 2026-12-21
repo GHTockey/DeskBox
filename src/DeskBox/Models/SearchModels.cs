@@ -265,6 +265,13 @@ public sealed class SearchResultItem
     /// </summary>
     public string? RecommendationKey { get; set; }
 
+    /// <summary>
+    /// True when this recommendation is a newly installed application (first seen after the
+    /// usage baseline, still inside the new-app window, and never launched yet). Drives the
+    /// small "new" badge on the empty-state tile.
+    /// </summary>
+    public bool IsNewApp { get; init; }
+
     /// <summary>Optional multi-line preview text for notes, todos, clipboard items, calculator, or URLs.</summary>
     public string? PreviewText { get; init; }
 
@@ -345,6 +352,9 @@ public sealed class SearchRecommendationItem
     /// shortcut metadata on the cold-open path.
     /// </summary>
     internal Helpers.AppRecommendationIdentity.Keys? ResolvedIdentityKeys { get; init; }
+
+    /// <summary>Newly installed application that has not been launched yet (shows the "new" badge).</summary>
+    public bool IsNewApp { get; init; }
 }
 
 /// <summary>

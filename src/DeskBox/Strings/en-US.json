@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "Smart app ordering",
+  "Settings.Search.SmartAppOrder.Description": "When the search box is empty, show frequently used apps first based on recent launches and launch count, followed by newly installed apps.",
   "Settings.FileWidget.Operations": "File display and actions",
   "Settings.Glance.Group.Rotation": "Rotation and transitions",
   "Settings.DropAction.SystemHint": "Usually move within a drive and copy between drives.",

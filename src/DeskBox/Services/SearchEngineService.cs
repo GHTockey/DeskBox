@@ -22,6 +22,7 @@ public sealed class SearchEngineService : IDisposable
 
     private readonly SettingsService _settingsService;
     private readonly LocalizationService _localizationService;
+    private readonly SearchAppUsageService _appUsageService;
     private readonly EverythingSearchService _everythingSearchService;
     private readonly QuickCaptureService _quickCaptureService;
     private readonly Func<CancellationToken, Task<IReadOnlyList<ClipboardHistoryItem>>>? _clipboardItemsProvider;
@@ -55,10 +56,12 @@ public sealed class SearchEngineService : IDisposable
         Func<string, double>? frecencyBoostProvider = null,
         Func<ClipboardHistoryItem, string?>? clipboardPreviewImageResolver = null,
         string? customWidgetsRootDataDirectory = null,
-        Func<CancellationToken, Task>? clipboardProgressiveOcrTrigger = null)
+        Func<CancellationToken, Task>? clipboardProgressiveOcrTrigger = null,
+        SearchAppUsageService? appUsageService = null)
     {
         _settingsService = settingsService;
         _localizationService = localizationService;
+        _appUsageService = appUsageService ?? SearchAppUsageService.Shared;
         _everythingSearchService = everythingSearchService;
         _quickCaptureService = quickCaptureService;
         _clipboardItemsProvider = clipboardItemsProvider;
@@ -819,19 +822,63 @@ public sealed class SearchEngineService : IDisposable
         CancellationToken cancellationToken)
     {
         const int maxStartMenuApps = 40;
-        var recommendations = new List<SearchRecommendationItem>();
         var deduplicator = new Helpers.AppRecommendationDeduplicator();
         string startMenuLabel = _localizationService.T("Search.Recommend.StartMenu");
-        int startMenuCount = 0;
-        foreach (SearchApplication app in await GetApplicationsAsync(cancellationToken).ConfigureAwait(false))
+        DateTimeOffset now = DateTimeOffset.UtcNow;
+        IReadOnlyList<SearchApplication> applications =
+            (await GetApplicationsAsync(cancellationToken).ConfigureAwait(false)).ToList();
+
+        // First pass: deduplicate the complete catalog (not just the first 40 entries) and
+        // register every installed application so newly installed ones get a first-seen stamp.
+        var seen = new List<(SearchApplication App, Helpers.AppRecommendationIdentity.Keys Keys, string Subtitle)>();
+        var catalog = new List<(string Key, string Title)>();
+        foreach (SearchApplication app in applications)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (SearchApplication.IsUninstaller(app.Name) ||
-                !deduplicator.TryAccept(app.Path, app.Title, app.Keys, out _))
+            if (SearchApplication.IsUninstaller(app.Name))
             {
                 continue;
             }
 
+            if (!deduplicator.TryAccept(app.Path, app.Title, app.Keys, out string canonicalKey))
+            {
+                continue;
+            }
+
+            seen.Add((app, app.Keys, app.WidgetName ?? startMenuLabel));
+            catalog.Add((canonicalKey, app.Title));
+        }
+
+        SearchAppUsageService usage = _appUsageService;
+        usage.ObserveCatalog(catalog, now);
+        SearchAppUsageSnapshot snapshot = usage.Capture();
+
+        // Smart ordering: recently/frequently used apps first, then newly installed apps,
+        // then the remaining applications in their existing catalog order.
+        bool smartOrder = _settingsService.Settings.Search.SearchSmartAppOrder;
+        var candidates = new List<SearchApplication>(seen.Count);
+        foreach (var entry in seen)
+        {
+            candidates.Add(entry.App);
+        }
+
+        List<SearchApplication> ordered = smartOrder
+            ? Features.Search.SearchAppSmartRanker.Order(
+                candidates,
+                static app => app.Keys.CanonicalKey,
+                snapshot,
+                now)
+            : candidates;
+
+        // Keep the empty-state budget: every file-widget shortcut plus at most 40 Start Menu /
+        // packaged apps. Because the list is already smart-ordered, the cut keeps the most
+        // relevant apps rather than the first alphabetical ones.
+        var recommendations = new List<SearchRecommendationItem>();
+        int startMenuCount = 0;
+        foreach (SearchApplication app in ordered)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            bool isNew = smartOrder && snapshot.IsNew(app.Keys.CanonicalKey, now);
             recommendations.Add(new SearchRecommendationItem
             {
                 Kind = app.Kind,
@@ -839,7 +886,8 @@ public sealed class SearchEngineService : IDisposable
                 Subtitle = app.WidgetName ?? startMenuLabel,
                 DetailPath = app.Path,
                 AppUserModelId = app.AppUserModelId,
-                ResolvedIdentityKeys = app.Keys
+                ResolvedIdentityKeys = app.Keys,
+                IsNewApp = isNew
             });
             if (app.WidgetName is null && ++startMenuCount >= maxStartMenuApps)
             {

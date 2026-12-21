@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "Ordenação inteligente de aplicativos",
+  "Settings.Search.SmartAppOrder.Description": "Com a caixa de pesquisa vazia, exibe primeiro os aplicativos usados com mais frequência, com base em usos recentes e contagem de inicializações, seguidos pelos recém-instalados.",
   "Settings.FileWidget.Operations": "Exibição de arquivos · Abrir itens com",
   "Settings.Glance.Group.Rotation": "Rotação · Transição",
   "Settings.DropAction.SystemHint": "Normalmente move na mesma unidade e copia entre unidades.",

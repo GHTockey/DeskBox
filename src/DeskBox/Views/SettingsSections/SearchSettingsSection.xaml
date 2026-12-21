@@ -153,6 +153,22 @@
             </toolkit:SettingsCard>
 
             <toolkit:SettingsCard
+                x:Name="SearchSmartAppOrderCard"
+                HorizontalContentAlignment="Right"
+                svc:Localized.HeaderKey="Settings.Search.SmartAppOrder.Title"
+                svc:Localized.DescriptionKey="Settings.Search.SmartAppOrder.Description">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE8AB;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <ToggleSwitch svc:Localized.AutomationNameKey="Settings.Search.SmartAppOrder.Title"
+                    x:Name="SearchSmartAppOrderToggle"
+                    MinWidth="0"
+                    OffContent=""
+                    OnContent=""
+                    Toggled="SearchSmartAppOrderToggle_Toggled" />
+            </toolkit:SettingsCard>
+
+            <toolkit:SettingsCard
                 x:Name="SearchResumeBubbleCard"
                 HorizontalContentAlignment="Right"
                 svc:Localized.HeaderKey="Settings.Search.ResumeBubble.Title"

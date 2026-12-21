@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "ترتيب التطبيقات الذكي",
+  "Settings.Search.SmartAppOrder.Description": "عند ترك مربع البحث فارغًا، اعرض التطبيقات الأكثر استخدامًا أولًا استنادًا إلى آخر استخدام وعدد مرات التشغيل، ثم التطبيقات المثبتة حديثًا.",
   "Settings.FileWidget.Operations": "عرض الملفات · فتح العناصر باستخدام",
   "Settings.Glance.Group.Rotation": "تبديل الصور · الانتقال",
   "Settings.DropAction.SystemHint": "عادةً ما تُنقل الملفات داخل محرك الأقراص وتُنسخ بين المحركات.",

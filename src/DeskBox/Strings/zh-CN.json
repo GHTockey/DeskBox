@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "智能排序应用",
+  "Settings.Search.SmartAppOrder.Description": "空输入时按最近使用与打开次数优先显示常用应用，其次是新安装的应用。",
   "Settings.FileWidget.Operations": "文件显示与操作",
   "Settings.Glance.Group.Rotation": "图片轮换与切换动画",
   "Settings.DropAction.SystemHint": "通常在同一驱动器内移动，跨驱动器复制。",

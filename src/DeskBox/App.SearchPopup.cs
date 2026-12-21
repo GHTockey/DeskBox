@@ -383,6 +383,12 @@ public partial class App
                     if (SettingsService.Settings.Search.SearchSaveHistory)
                     {
                         EnsureSearchHistoryService()?.RecordResult(item);
+                        if (item.IsApplication)
+                        {
+                            DeskBox.Services.SearchAppUsageService.Shared.RecordLaunch(
+                                Helpers.AppRecommendationIdentity.GetCanonicalKey(item),
+                                item.Title);
+                        }
                     }
                 }
                 else if (!string.IsNullOrWhiteSpace(item.Title))

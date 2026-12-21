@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "智慧排序應用",
+  "Settings.Search.SmartAppOrder.Description": "空白輸入時依最近使用與開啟次數優先顯示常用應用，其次是新安裝的應用。",
   "Settings.FileWidget.Operations": "檔案顯示與開啟方式",
   "Settings.Glance.Group.Rotation": "輪換與切換動效",
   "Settings.DropAction.SystemHint": "通常在同一磁碟機內移動，跨磁碟機複製。",
