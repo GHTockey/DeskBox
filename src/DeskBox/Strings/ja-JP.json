@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "アプリをスマートに並べ替え",
+  "Settings.Search.SmartAppOrder.Description": "検索欄が空のとき、最近の使用状況と起動回数に基づいてよく使うアプリを先に表示し、次に新しくインストールされたアプリを表示します。",
   "Settings.FileWidget.Operations": "ファイルの表示 · 項目を開く方法",
   "Settings.Glance.Group.Rotation": "切り替え間隔 · 切り替え効果",
   "Settings.DropAction.SystemHint": "通常は同じドライブ内で移動し、別のドライブへはコピーします。",

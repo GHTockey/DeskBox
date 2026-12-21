@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "Akıllı uygulama sıralaması",
+  "Settings.Search.SmartAppOrder.Description": "Arama kutusu boşken sık kullanılan uygulamaları son kullanım ve başlatma sayısına göre önce, yeni yüklenen uygulamaları ise ardından gösterin.",
   "Settings.FileWidget.Operations": "Dosya görünümü · Öğeleri açma yöntemi",
   "Settings.Glance.Group.Rotation": "Resim değiştirme · Geçiş",
   "Settings.DropAction.SystemHint": "Genellikle aynı sürücüde taşınır, sürücüler arasında kopyalanır.",

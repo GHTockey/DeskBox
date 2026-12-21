@@ -226,6 +226,17 @@
                                             </Border>
                                         </Grid>
 
+                                        <Border x:Name="CardNewBadge" Visibility="Collapsed"
+                                                IsHitTestVisible="False"
+                                                HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                Margin="0,5,5,0" Padding="5,1,5,2" CornerRadius="7"
+                                                Background="{ThemeResource AccentFillColorDefaultBrush}">
+                                            <TextBlock Text="新" FontSize="9.5" FontWeight="SemiBold"
+                                                       LineHeight="12" LineStackingStrategy="BlockLineHeight"
+                                                       Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                                       TextAlignment="Center"/>
+                                        </Border>
+
                                         <Button svc:Localized.AutomationNameKey="Search.Recommend.Hide"
                                                 svc:Localized.ToolTipKey="Search.Recommend.Hide"
                                                 x:Name="CardQuickHideButton"

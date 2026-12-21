@@ -17,6 +17,7 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
     private readonly Services.SearchHistoryService _historyService;
     private readonly Services.FileMetaService _fileMetaService;
     private readonly Services.SearchRecommendationLayoutService _recommendationLayoutService;
+    private readonly Services.SearchAppUsageService _appUsageService;
     private readonly SynchronizationContext? _uiContext;
     private CancellationTokenSource? _searchCts;
     private CancellationTokenSource? _resultRefreshCts;
@@ -68,7 +69,8 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
         Services.LocalizationService localizationService,
         Services.SearchHistoryService historyService,
         Services.FileMetaService fileMetaService,
-        Services.SearchRecommendationLayoutService? recommendationLayoutService = null)
+        Services.SearchRecommendationLayoutService? recommendationLayoutService = null,
+        Services.SearchAppUsageService? appUsageService = null)
     {
         _searchEngine = searchEngine;
         _settingsService = settingsService;
@@ -78,6 +80,7 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
         _fileMetaService = fileMetaService;
         _recommendationLayoutService = recommendationLayoutService
             ?? new Services.SearchRecommendationLayoutService();
+        _appUsageService = appUsageService ?? Services.SearchAppUsageService.Shared;
         _uiContext = SynchronizationContext.Current;
         _searchEngine.ResultsChanged += OnResultsChanged;
         _searchEngine.EverythingProvider.ConnectionChanged += OnEverythingConnectionChanged;
@@ -1146,7 +1149,8 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
         QuickCaptureItemId = rec.QuickCaptureItemId,
         CustomWidgetId = rec.CustomWidgetId,
         CustomWidgetItemId = rec.CustomWidgetItemId,
-        HistoryQuery = rec.HistoryQuery
+        HistoryQuery = rec.HistoryQuery,
+        IsNewApp = rec.IsNewApp
     };
 
     /// <summary>
@@ -2265,6 +2269,14 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
             if (recordResult)
             {
                 _historyService.RecordResult(item);
+                if (item.IsApplication)
+                {
+                    // Frecency source for the empty-state grid: only launches that DeskBox
+                    // actually dispatched are counted, keyed by the canonical app identity.
+                    _appUsageService.RecordLaunch(
+                        Helpers.AppRecommendationIdentity.GetCanonicalKey(item),
+                        item.Title);
+                }
             }
         }
     }

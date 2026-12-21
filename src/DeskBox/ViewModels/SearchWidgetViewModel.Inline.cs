@@ -181,6 +181,12 @@ public sealed partial class SearchWidgetViewModel
             {
                 if (choice is { } confirmed) _historyService?.ConfirmApplicationChoice(confirmed);
                 _historyService?.RecordQuery(query);
+                if (item.IsApplication)
+                {
+                    Services.SearchAppUsageService.Shared.RecordLaunch(
+                        Helpers.AppRecommendationIdentity.GetCanonicalKey(item),
+                        item.Title);
+                }
             }
         }
         catch (Exception ex)

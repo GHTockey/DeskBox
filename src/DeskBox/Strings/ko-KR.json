@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "스마트 앱 정렬",
+  "Settings.Search.SmartAppOrder.Description": "검색 상자가 비어 있으면 최근 사용 및 실행 횟수를 기준으로 자주 쓰는 앱을 먼저 표시하고, 그다음 새로 설치된 앱을 표시합니다.",
   "Settings.FileWidget.Operations": "파일 표시 · 열기 방식",
   "Settings.Glance.Group.Rotation": "순환 · 전환 효과",
   "Settings.DropAction.SystemHint": "일반적으로 같은 드라이브에서는 이동하고 다른 드라이브로는 복사합니다.",

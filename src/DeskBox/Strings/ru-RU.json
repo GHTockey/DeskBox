@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "Умная сортировка приложений",
+  "Settings.Search.SmartAppOrder.Description": "При пустом поле поиска сначала показывать часто используемые приложения с учётом последних запусков и их количества, затем недавно установленные приложения.",
   "Settings.FileWidget.Operations": "Отображение файлов · Способ открытия",
   "Settings.Glance.Group.Rotation": "Смена изображений · Переход",
   "Settings.DropAction.SystemHint": "Обычно файлы перемещаются на том же диске и копируются между дисками.",

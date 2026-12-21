@@ -277,8 +277,10 @@ public sealed partial class SearchSettingsSection : UserControl
                 : Visibility.Collapsed;
 
             SearchRecommendationsToggle.IsOn = settings.ShowRecommendations;
+            SearchSmartAppOrderToggle.IsOn = settings.SmartAppOrder;
             SearchResumeBubbleToggle.IsOn = settings.ShowResumeBubble;
             SearchRecommendationsCard.IsEnabled = featureEnabled;
+            SearchSmartAppOrderCard.IsEnabled = featureEnabled;
             SearchResumeBubbleCard.IsEnabled = featureEnabled;
             RebuildDefaultTabComboBox(_viewModel.State);
             RefreshSearchHotkeyControls();
@@ -698,6 +700,12 @@ public sealed partial class SearchSettingsSection : UserControl
     {
         if (!_isLoading)
             _viewModel?.UpdatePreferences(new(ShowResumeBubble: SearchResumeBubbleToggle.IsOn));
+    }
+
+    private void SearchSmartAppOrderToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (!_isLoading)
+            _viewModel?.UpdatePreferences(new(SmartAppOrder: SearchSmartAppOrderToggle.IsOn));
     }
 
     private void SearchDefaultTabComboBox_DropDownClosed(object sender, object e)

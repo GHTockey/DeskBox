@@ -554,6 +554,13 @@ public sealed partial class RecommendedAppsGridControl : UserControl
             folderPreviewPlate.Visibility = entry?.FolderPreviewVisibility ?? Visibility.Collapsed;
         }
 
+        if (SearchRecommendationLayoutEngine.FindVisualChild<FrameworkElement>(card, "CardNewBadge") is { } newBadge)
+        {
+            bool showNewBadge = !_isRecommendationEditMode &&
+                                entry is { IsFolder: false, AppItem.IsNewApp: true };
+            newBadge.Visibility = showNewBadge ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         _realizedIcons.Prepare(card, entry);
         ApplyRecommendedCardEditVisuals(card, entry);
     }

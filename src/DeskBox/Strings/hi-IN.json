@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "स्मार्ट ऐप क्रम",
+  "Settings.Search.SmartAppOrder.Description": "खोज बॉक्स खाली होने पर हाल के उपयोग और लॉन्च संख्या के आधार पर अक्सर उपयोग किए जाने वाले ऐप पहले दिखाएँ, फिर नए इंस्टॉल किए गए ऐप दिखाएँ।",
   "Settings.FileWidget.Operations": "फ़ाइल प्रदर्शन · आइटम खोलने का तरीका",
   "Settings.Glance.Group.Rotation": "चित्र बदलाव · संक्रमण",
   "Settings.DropAction.SystemHint": "आम तौर पर एक ही ड्राइव में ले जाएँ और अलग ड्राइव में कॉपी करें।",

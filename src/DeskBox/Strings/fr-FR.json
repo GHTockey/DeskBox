@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "Tri intelligent des applications",
+  "Settings.Search.SmartAppOrder.Description": "Lorsque la zone de recherche est vide, affiche d'abord les applications les plus utilisées selon l'usage récent et le nombre de lancements, puis les applications nouvellement installées.",
   "Settings.FileWidget.Operations": "Affichage des fichiers · Ouvrir les éléments avec",
   "Settings.Glance.Group.Rotation": "Rotation · Transition",
   "Settings.DropAction.SystemHint": "Déplacement sur le même lecteur et copie entre lecteurs en général.",

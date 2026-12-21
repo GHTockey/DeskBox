@@ -243,6 +243,7 @@ public sealed class SettingsSliceContractBaselineTests
         Assert.Equal(string.Empty, s.SearchEverythingExecutablePath);
         Assert.False(s.SearchEverythingAdvancedSyntaxEnabled);
         Assert.True(s.SearchShowRecommendations);
+        Assert.True(s.SearchSmartAppOrder);
         Assert.True(s.SearchShowResumeBubble);
         Assert.True(s.SearchSaveHistory);
         Assert.Equal(100, s.SearchMaxResults);
@@ -597,6 +598,7 @@ public sealed class SettingsSliceContractBaselineTests
         "searchEverythingExecutablePath",
         "searchEverythingAdvancedSyntaxEnabled",
         "searchShowRecommendations",
+        "searchSmartAppOrder",
         "searchShowResumeBubble",
         "searchSaveHistory",
         "searchMaxResults",

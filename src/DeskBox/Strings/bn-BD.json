@@ -1,4 +1,6 @@
 {
+  "Settings.Search.SmartAppOrder.Title": "স্মার্ট অ্যাপ ক্রম",
+  "Settings.Search.SmartAppOrder.Description": "অনুসন্ধান বাক্স খালি থাকলে সাম্প্রতিক ব্যবহার ও চালুর সংখ্যার ভিত্তিতে বেশি ব্যবহৃত অ্যাপ আগে দেখান, তারপর নতুন ইনস্টল করা অ্যাপ দেখান।",
   "Settings.FileWidget.Operations": "ফাইল প্রদর্শন · আইটেম খোলার পদ্ধতি",
   "Settings.Glance.Group.Rotation": "ছবি পরিবর্তন · রূপান্তর",
   "Settings.DropAction.SystemHint": "সাধারণত একই ড্রাইভে সরানো হয় এবং অন্য ড্রাইভে কপি করা হয়।",
