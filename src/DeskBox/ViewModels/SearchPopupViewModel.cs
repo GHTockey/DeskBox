@@ -633,7 +633,8 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
     {
         var projection = _recommendationLayoutService.BuildProjection(
             _recentContentItems,
-            DefaultFolderName);
+            DefaultFolderName,
+            ignoreSavedAppOrder: _settingsService.Settings.Search.SearchSmartAppOrder);
 
         _emptyStateItems.Clear();
         _emptyStateItems.AddRange(projection.VisibleFlatItems);

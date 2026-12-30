@@ -9,8 +9,9 @@ namespace DeskBox.Features.Search;
 ///   1. Recently/frequently used apps (frecency: launch count with a 14-day half-life).
 ///   2. Newly installed apps that have not been launched yet (newest first).
 ///   3. Everything else in its existing catalog order (stable).
-/// Manual drag/folder layout still wins because the layout service materializes saved
-/// entries before appending unordered keys in the order produced here.
+/// While smart ordering is enabled the layout service ignores saved top-level app order
+/// (hiding and folders still apply), so incidental layout materialization — for example
+/// hiding a single app — can never freeze the grid into its old catalog order.
 /// </summary>
 internal static class SearchAppSmartRanker
 {

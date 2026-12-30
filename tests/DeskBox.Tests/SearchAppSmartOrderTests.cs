@@ -182,4 +182,52 @@ public sealed class SearchAppSmartOrderTests : IDisposable
     {
         Assert.Equal(expected, SearchUserAssistSeedReader.DecodeRot13(encoded));
     }
+
+    [Fact]
+    public void SmartOrder_IgnoresMaterializedSavedAppOrder_ButKeepsHiddenItemsAndFolders()
+    {
+        string layoutPath = Path.Combine(_dir, "search-recommendations.json");
+        File.WriteAllText(layoutPath, """
+            {
+              "version": 1,
+              "entries": [
+                { "kind": "app", "appKey": "app:c", "folderId": null, "folderName": null, "folderAppKeys": [] },
+                { "kind": "folder", "appKey": null, "folderId": "f1", "folderName": "Group", "folderAppKeys": ["app:a", "app:b"] },
+                { "kind": "app", "appKey": "app:d", "folderId": null, "folderName": null, "folderAppKeys": [] }
+              ],
+              "hiddenAppKeys": ["app:hidden"],
+              "everythingPromptDismissed": false,
+              "everythingEnabledAtDismiss": false
+            }
+            """);
+        var layout = new SearchRecommendationLayoutService(layoutPath);
+        SearchResultItem[] incoming =
+        [
+            Result("app:a"), Result("app:b"), Result("app:c"), Result("app:d"), Result("app:hidden")
+        ];
+
+        // Manual layout (smart ordering off): saved app order wins, folder stays in its slot.
+        SearchRecommendationProjection manual = layout.BuildProjection(incoming, "Folder");
+        Assert.Equal(["app:c", "app:a", "app:b", "app:d"], manual.VisibleFlatItems.Select(ItemKey));
+        Assert.False(manual.VisibleEntries[0].IsFolder);
+        Assert.True(manual.VisibleEntries[1].IsFolder);
+        Assert.Equal(["app:hidden"], manual.HiddenItems.Select(ItemKey));
+
+        // Smart ordering on: saved top-level app order is ignored (incoming smart order wins),
+        // while hidden filtering and the folder group are still honored.
+        SearchRecommendationProjection smart = layout.BuildProjection(
+            incoming, "Folder", ignoreSavedAppOrder: true);
+        Assert.True(smart.VisibleEntries[0].IsFolder);
+        Assert.Equal(["app:a", "app:b", "app:c", "app:d"], smart.VisibleFlatItems.Select(ItemKey));
+        Assert.Equal(["app:hidden"], smart.HiddenItems.Select(ItemKey));
+    }
+
+    private static SearchResultItem Result(string key) => new()
+    {
+        Kind = SearchResultKind.File,
+        Title = key,
+        RecommendationKey = key
+    };
+
+    private static string ItemKey(SearchResultItem item) => AppRecommendationIdentity.GetCanonicalKey(item);
 }

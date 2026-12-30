@@ -508,7 +508,9 @@ public sealed class SearchSettingsSlice
     /// <summary>
     /// Launchpad-style ordering for the empty-input application grid: frequently/recently
     /// launched apps first (launch count decayed by recency), then newly installed apps,
-    /// then the remaining apps in their existing order. Manual drag/folder edits still win.
+    /// then the remaining apps in their existing order. While enabled, saved top-level app
+    /// order is ignored so hiding an app or opening edit mode cannot freeze the grid;
+    /// hidden items and folder groups still apply.
     /// </summary>
     public bool SearchSmartAppOrder { get; set; } = true;
 

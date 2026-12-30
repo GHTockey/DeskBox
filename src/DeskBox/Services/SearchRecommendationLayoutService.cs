@@ -48,7 +48,8 @@ public sealed partial class SearchRecommendationLayoutService
 
     public SearchRecommendationProjection BuildProjection(
         IReadOnlyList<SearchResultItem> deduplicatedApps,
-        string defaultFolderName)
+        string defaultFolderName,
+        bool ignoreSavedAppOrder = false)
     {
         if (deduplicatedApps.Count == 0)
         {
@@ -125,7 +126,7 @@ public sealed partial class SearchRecommendationLayoutService
                     }
                 }
                 else if (string.Equals(node.Kind, EntryKindApp, StringComparison.OrdinalIgnoreCase) &&
-                         !string.IsNullOrWhiteSpace(node.AppKey))
+                         !string.IsNullOrWhiteSpace(node.AppKey) && !ignoreSavedAppOrder)
                 {
                     if (visibleByKey.TryGetValue(node.AppKey, out SearchResultItem? app) &&
                         consumedVisible.Add(node.AppKey))
